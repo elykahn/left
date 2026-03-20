@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NWA Field Guide</title>
+<style>
+  :root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --accent-gold: #f0a500;
+    --accent-warm: #e8855a;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-accent: #f0a500;
+    --border: #30363d;
+    --success: #3fb950;
+    --warning: #d29922;
+    --danger: #f85149;
+    --radius: 10px;
+    --shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  #site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px 8px;
+    gap: 12px;
+  }
+
+  .site-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(240,165,0,0.15);
+    border: 1px solid rgba(240,165,0,0.4);
+    color: var(--accent-gold);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 3px 9px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  /* ─── TAB NAV ─── */
+  .tab-nav {
+    display: flex;
+    overflow-x: auto;
+    padding: 0 12px 10px;
+    gap: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    font-family: inherit;
+    letter-spacing: 0.02em;
+  }
+
+  .tab-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--border);
+    background: var(--bg-tertiary);
+  }
+
+  .tab-btn.active {
+    background: var(--accent-gold);
+    color: #0d1117;
+    border-color: var(--accent-gold);
+    font-weight: 700;
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    display: none;
+    padding: 28px 16px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    margin-bottom: 28px;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+
+  /* ─── CARDS ─── */
+  .card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent-gold);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    border-radius: 3px 0 0 3px;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(240,165,0,0.4);
+    box-shadow: 0 8px 30px rgba(240,165,0,0.08), 0 4px 16px rgba(0,0,0,0.3);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .card-title .emoji { margin-right: 4px; }
+
+  .card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 12px;
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .badge-free { background: rgba(63,185,80,0.2); color: var(--success); border: 1px solid rgba(63,185,80,0.3); }
+  .badge-gold { background: rgba(240,165,0,0.15); color: var(--accent-gold); border: 1px solid rgba(240,165,0,0.3); }
+  .badge-warm { background: rgba(232,133,90,0.15); color: var(--accent-warm); border: 1px solid rgba(232,133,90,0.3); }
+  .badge-warn { background: rgba(210,153,34,0.15); color: var(--warning); border: 1px solid rgba(210,153,34,0.3); }
+  .badge-danger { background: rgba(248,81,73,0.15); color: var(--danger); border: 1px solid rgba(248,81,73,0.3); }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+
+  .card-address {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    cursor: pointer;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+  }
+
+  .card-address:hover {
+    color: var(--accent-gold);
+    border-color: rgba(240,165,0,0.3);
+    background: rgba(240,165,0,0.05);
+  }
+
+  .card-address.copied {
+    color: var(--success);
+    border-color: rgba(63,185,80,0.3);
+    background: rgba(63,185,80,0.05);
+  }
+
+  .card-phone {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+  }
+
+  .card-hours {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-style: italic;
+  }
+
+  .card-body {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  .card-body strong, .card-body b {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .card-body em { color: var(--accent-warm); font-style: normal; }
+
+  .bullet-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+  }
+
+  .bullet-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 5px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .bullet-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent-gold);
+    font-weight: 700;
+  }
+
+  /* ─── CALLOUTS ─── */
+  .callout {
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin: 12px 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    border: 1px solid;
+  }
+
+  .callout-pro {
+    background: rgba(240,165,0,0.08);
+    border-color: rgba(240,165,0,0.25);
+    color: var(--text-primary);
+  }
+
+  .callout-pro .callout-label {
+    color: var(--accent-gold);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .callout-warn {
+    background: rgba(210,153,34,0.08);
+    border-color: rgba(210,153,34,0.3);
+    color: var(--text-primary);
+  }
+
+  .callout-warn .callout-label {
+    color: var(--warning);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .callout-danger {
+    background: rgba(248,81,73,0.08);
+    border-color: rgba(248,81,73,0.25);
+    color: var(--text-primary);
+  }
+
+  .callout-danger .callout-label {
+    color: var(--danger);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .callout-info {
+    background: rgba(56,139,253,0.08);
+    border-color: rgba(56,139,253,0.25);
+    color: var(--text-primary);
+  }
+
+  .callout-info .callout-label {
+    color: #58a6ff;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ─── CARD GRID ─── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 640px) {
+    .card-grid-2 { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ─── DIVIDERS ─── */
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  .sub-heading {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin: 24px 0 12px;
+  }
+
+  /* ─── UBER NIGHT MODE ─── */
+  .uber-section { }
+
+  .zone-map {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .zone-map::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 30% 40%, rgba(240,165,0,0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .zone-map-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+
+  .zone-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    cursor: default;
+  }
+
+  .zone-item:hover {
+    background: rgba(255,255,255,0.03);
+    border-color: var(--border);
+  }
+
+  .zone-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 3px;
+    box-shadow: 0 0 10px currentColor;
+  }
+
+  .zone-dot-red { background: #f85149; color: #f85149; }
+  .zone-dot-orange { background: #e8855a; color: #e8855a; }
+  .zone-dot-yellow { background: #d29922; color: #d29922; }
+  .zone-dot-green { background: #3fb950; color: #3fb950; }
+  .zone-dot-white { background: #8b949e; color: #8b949e; }
+
+  .zone-info { flex: 1; }
+
+  .zone-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+  }
+
+  .zone-desc {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .zone-peak {
+    font-size: 0.75rem;
+    color: var(--accent-gold);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  .pro-tips-list {
+    counter-reset: tips;
+    list-style: none;
+    padding: 0;
+  }
+
+  .pro-tips-list li {
+    counter-increment: tips;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(48,54,61,0.5);
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .pro-tips-list li:last-child { border-bottom: none; }
+
+  .pro-tips-list li::before {
+    content: counter(tips);
+    background: rgba(240,165,0,0.15);
+    color: var(--accent-gold);
+    font-weight: 700;
+    font-size: 0.75rem;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    border: 1px solid rgba(240,165,0,0.3);
+  }
+
+  /* ─── DAY TRIPS ─── */
+  .distance-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 12px;
+    background: rgba(232,133,90,0.15);
+    color: var(--accent-warm);
+    border: 1px solid rgba(232,133,90,0.3);
+    white-space: nowrap;
+  }
+
+  /* ─── ROAD GRID ─── */
+  .road-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  @media (min-width: 500px) {
+    .road-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .road-item {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
+
+  .road-name {
+    color: var(--accent-gold);
+    font-weight: 700;
+    font-size: 0.82rem;
+    margin-bottom: 2px;
+  }
+
+  .road-desc {
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+  }
+
+  /* ─── HIGHLIGHT STRIP ─── */
+  .highlight-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  .chip {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 16px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .chip-gold {
+    background: rgba(240,165,0,0.1);
+    border-color: rgba(240,165,0,0.3);
+    color: var(--accent-gold);
+  }
+
+  /* ─── AIRSPACE GRID ─── */
+  .airspace-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  @media (min-width: 500px) {
+    .airspace-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .airspace-item {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.78rem;
+  }
+
+  .airspace-label {
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+  }
+
+  .airspace-val { color: var(--text-primary); font-size: 0.82rem; }
+
+  /* ─── WEBSITE LINK ─── */
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    text-decoration: none;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .card-link:hover {
+    color: var(--accent-gold);
+    border-color: rgba(240,165,0,0.3);
+    background: rgba(240,165,0,0.05);
+  }
+
+  /* ─── CURRENT SHOW ─── */
+  .current-show {
+    background: rgba(240,165,0,0.06);
+    border: 1px solid rgba(240,165,0,0.2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-size: 0.84rem;
+  }
+  .current-show-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+    margin-bottom: 3px;
+  }
+
+  /* ─── JAMES BEARD ─── */
+  .jb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(240,165,0,0.2), rgba(232,133,90,0.2));
+    border: 1px solid rgba(240,165,0,0.4);
+    color: var(--accent-gold);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  footer span { color: var(--accent-gold); }
+
+  /* ─── TOAST ─── */
+  #toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--success);
+    color: #0d1117;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 8px 18px;
+    border-radius: 20px;
+    z-index: 9999;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+    letter-spacing: 0.05em;
+  }
+
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (min-width: 640px) {
+    .section { padding: 36px 28px 80px; }
+    .section-title { font-size: 1.9rem; }
+    .card { padding: 24px; }
+    .header-top { padding: 14px 28px 10px; }
+    .tab-nav { padding: 0 20px 12px; gap: 6px; }
+    .tab-btn { font-size: 0.82rem; padding: 6px 16px; }
+  }
+
+  /* ─── SPECIAL: number callout ─── */
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .stat-box {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<div id="toast">📋 Copied!</div>
+
+<!-- ══════════════════════════════════════════ HEADER -->
+<header id="site-header">
+  <div class="header-top">
+    <div class="site-title">⛰️ NWA Field Guide</div>
+    <div class="live-badge"><span class="live-dot"></span>LIVE · NWA 2026</div>
+  </div>
+  <nav class="tab-nav" id="tabNav">
+    <button class="tab-btn active" data-tab="art">🎨 Art &amp; Culture</button>
+    <button class="tab-btn" data-tab="music">🎵 Music</button>
+    <button class="tab-btn" data-tab="spaces">☕ Third Spaces</button>
+    <button class="tab-btn" data-tab="food">🍽️ Food &amp; Drink</button>
+    <button class="tab-btn" data-tab="experiences">⚡ Experiences</button>
+    <button class="tab-btn" data-tab="drone">🚁 Drone Spots</button>
+    <button class="tab-btn" data-tab="uber">🚗 Uber Night Mode</button>
+    <button class="tab-btn" data-tab="daytrips">🗺️ Day Trips</button>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════════ ART & CULTURE -->
+<section id="tab-art" class="section active">
+  <div class="section-header">
+    <div class="section-title">🎨 Art &amp; Culture</div>
+    <div class="section-subtitle">World-class museums, guerrilla galleries, and public sculpture — all in the Ozarks.</div>
+  </div>
+
+  <!-- Crystal Bridges -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Crystal Bridges Museum of American Art</div>
+      <div class="card-badge badge-free">Always Free</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '600 Museum Way, Bentonville, AR')">📍 600 Museum Way, Bentonville</button>
+      <span class="card-phone">📞 (479) 418-5700</span>
+      <a class="card-link" href="#">🔗 crystalbridges.org</a>
+    </div>
+    <div class="card-hours">⏰ Mon/Wed 11am–6pm · Thu/Fri 11am–8pm · Sat/Sun 10am–6pm · Closed Tues</div>
+    <div style="margin-top:12px;">
+      <div class="current-show">
+        <div class="current-show-label">🖼️ Current Major Exhibition</div>
+        <strong>America 250: Common Threads</strong> — Mar 14–Jul 27, 2026
+      </div>
+    </div>
+    <ul class="bullet-list" style="margin-top:10px;">
+      <li>World-class American art housed in <strong>Moshe Safdie</strong> architecture embedded in a ravine on 134 Ozark acres</li>
+      <li><strong>Frank Lloyd Wright House</strong> on campus — guided tours available</li>
+      <li>Outdoor sculpture trail: Louise Bourgeois' <em>Maman</em> (giant spider), Nancy Rubins' <em>Monochrome II</em>, Tony Tasset's <em>Deer</em></li>
+      <li>Free drop-in tours daily: Big Picture 11:45am · Collection Highlights 2:15pm · Architecture 1pm (Mon/Sat/Sun)</li>
+    </ul>
+    <div class="callout callout-pro" style="margin-top:14px;">
+      <span class="callout-label">🌅 Pro Tip</span>
+      Trail loop opens at sunrise — golden hour in the forest with world-class sculpture before museum opens. One of the best free experiences in NWA.
+    </div>
+  </div>
+
+  <!-- The Momentary -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">The Momentary</div>
+      <div class="card-badge badge-free">Free Admission</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '507 SE E St., Bentonville, AR')">📍 507 SE E St., Bentonville</button>
+      <span class="card-phone">📞 (479) 367-7500</span>
+      <a class="card-link" href="#">🔗 themomentary.org</a>
+    </div>
+    <div class="card-body" style="margin-top:10px;">
+      Converted <strong>1940s Kraft cheese factory</strong>. Contemporary art, experimental music, food events. Free admission.
+    </div>
+    <div class="current-show" style="margin-top:12px;">
+      <div class="current-show-label">🖼️ Current Show (through Jun 7, 2026)</div>
+      <strong>The Machine Behind the Art: Inside JR's Printing Press</strong> — Walk through an oversized printing press and leave with a unique print you created yourself.
+    </div>
+    <ul class="bullet-list" style="margin-top:10px;">
+      <li><strong>Tower Bar</strong> — rooftop cocktail bar with downtown Bentonville views</li>
+      <li><strong>Onyx Coffee</strong> on-site café</li>
+      <li><strong>Momentary Green</strong> — outdoor concert lawn · Tavares Strachan's <em>"You Belong Here"</em> neon glows at dusk</li>
+      <li>Annual <strong>Momentous</strong> electronic music festival (October)</li>
+    </ul>
+  </div>
+
+  <!-- Pond Gallery -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Pond Gallery</div>
+      <div class="card-badge badge-warm">Local Gem</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '100 W Center St., Ste 002, Fayetteville, AR')">📍 100 W Center St., Ste 002, Fayetteville</button>
+      <a class="card-link" href="#">🔗 pond.gallery</a>
+    </div>
+    <div class="card-hours">⏰ Sat 10am–1pm or by appointment</div>
+    <div class="card-body" style="margin-top:10px;">
+      Basement gallery on the Square. Three artist friends built this out themselves. Contemporary rotating exhibitions, deeply local spirit. <strong>One of the most genuine gallery spaces in NWA.</strong>
+    </div>
+  </div>
+
+  <!-- 21c Museum Hotel -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">21c Museum Hotel</div>
+      <div class="card-badge badge-free">Free to Walk Through</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '200 NE A St., Bentonville, AR')">📍 200 NE A St., Bentonville</button>
+    </div>
+    <div class="card-body" style="margin-top:10px;">
+      Contemporary art installations throughout the hotel and <strong>The Hive</strong> restaurant. Part hotel, part museum — walk in off the street. No ticket required.
+    </div>
+  </div>
+
+  <!-- Public Art -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Public Art Highlights</div>
+      <div class="card-badge badge-free">Free</div>
+    </div>
+    <div class="card-body" style="margin-top:6px;">Bentonville trails, Compton Gardens &amp; beyond:</div>
+    <ul class="bullet-list" style="margin-top:10px;">
+      <li><strong>Heartland</strong> by Daniel Popper (2018) at Compton Gardens — massive wood/fiberglass human figure</li>
+      <li><strong>Sassy the Sasquatch</strong> (steel + bike chains) at Slaughter Pen trail, Bentonville</li>
+      <li><strong>Someone and Someone</strong> by Eva Rothschild (2009) at Coler Mountain Bike Preserve</li>
+      <li><strong>RedBall Project</strong> toured NWA Sept 2024 — Kurt Perschke's famous 250-lb inflatable red ball</li>
+    </ul>
+  </div>
+
+  <!-- Walton Arts Center + CACHE -->
+  <div class="card-grid card-grid-2">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">Walton Arts Center</div>
+      <div class="card-meta">
+        <button class="card-address" onclick="copyAddress(this, '495 W Dickson St, Fayetteville, AR')">📍 495 W Dickson St, Fayetteville</button>
+      </div>
+      <div class="card-body" style="margin-top:8px;">Broadway touring, orchestral, jazz, comedy. <strong>Baum Walker Hall</strong> has exceptional acoustics. Also manages the Walmart AMP.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">CACHE</div>
+      <div class="card-meta">
+        <a class="card-link" href="#">🔗 cachecreate.org</a>
+      </div>
+      <div class="card-body" style="margin-top:8px;">Creative Arkansas Community Hub &amp; Exchange. <strong>$4.4M invested</strong> in local artists. Runs <em>The Medium</em> in Springdale. Best arts calendar in the region.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ MUSIC -->
+<section id="tab-music" class="section">
+  <div class="section-header">
+    <div class="section-title">🎵 Music</div>
+    <div class="section-subtitle">From Arkansas's oldest live music venue to 10,000-cap amphitheaters.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">George's Majestic Lounge</div>
+      <div class="card-badge badge-gold">Est. 1927</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '519 W Dickson St, Fayetteville, AR')">📍 519 W Dickson St, Fayetteville</button>
+      <a class="card-link" href="#">🔗 georgesmajesticlounge.com</a>
+    </div>
+    <div class="card-body" style="margin-top:10px;">
+      <strong>Arkansas's oldest and longest-running live music venue.</strong> Started as a pool hall in 1927. Local indie/folk to national touring. Happy Hour Concerts (often free or cheap). Drag Bingo. Warm, non-pretentious community vibe.
+    </div>
+    <div class="callout callout-pro" style="margin-top:12px;">
+      <span class="callout-label">💡 Check Constantly</span>
+      Calendar moves fast. Happy Hour shows often free. This is the soul of Fayetteville music.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Ozark Music Hall <span style="font-size:0.8rem;color:var(--text-secondary);">formerly JJ's Live</span></div>
+      <div class="card-badge badge-warm">National Touring</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '3615 Steele Blvd, Fayetteville, AR')">📍 3615 Steele Blvd, Fayetteville</button>
+      <a class="card-link" href="#">🔗 ozarkmusichall.com</a>
+    </div>
+    <div class="card-body" style="margin-top:10px;">Mid-sized national touring venue. Recent bookings include <strong>Gov't Mule, Psychedelic Furs, Toadies, Billy Idol, San Holo, Benjamin Tod.</strong></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Walmart AMP</div>
+      <div class="card-badge badge-gold">~10,000 Capacity</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '5079 W Northgate Rd, Rogers, AR')">📍 5079 W Northgate Rd, Rogers</button>
+      <a class="card-link" href="#">🔗 walmartamp.com</a>
+    </div>
+    <div class="card-body" style="margin-top:10px;">NWA's premier outdoor amphitheater.</div>
+    <div style="margin-top:10px;">
+      <div class="current-show">
+        <div class="current-show-label">🎤 2026 Shows Include</div>
+        Mumford &amp; Sons · The Black Crowes · Rod Stewart · Empire of the Sun · and more
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Fayetteville Roots Festival</div>
+      <div class="card-badge badge-warm">Annual · August</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '1 E Mountain, Fayetteville, AR')">📍 1 E Mountain, Fayetteville</button>
+      <a class="card-link" href="#">🔗 fayettevilleroots.org</a>
+    </div>
+    <div class="card-body" style="margin-top:10px;">Annual late-summer festival. Folk, Americana, blues, bluegrass, jazz + <strong>celebrated chef-driven culinary program.</strong> 3 days, walkable, downtown. Roots HQ is their year-round venue on the Square.</div>
+  </div>
+
+  <div class="card-grid card-grid-2">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">The Momentary Green</div>
+      <div class="card-body">Major touring acts outdoors in Bentonville. <strong>Upcoming:</strong> Big Thief and more. See Art section for full venue details.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">Trailside Yoga &amp; Beyond</div>
+      <div class="card-meta">
+        <button class="card-address" onclick="copyAddress(this, '513 W Prairie St, Fayetteville, AR')">📍 513 W Prairie St</button>
+      </div>
+      <div class="card-body">Sound baths, ecstatic dance, experimental performances. <strong>Donation-based.</strong> Community-rooted.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <div class="card-title" style="margin-bottom:8px;">The Medium <span style="font-weight:400;color:var(--text-secondary);">via CACHE · Springdale</span></div>
+    <div class="card-body">Experimental, dance, theatre, fringe music. The <strong>underground arts headquarters</strong> of NWA. Run by CACHE (cachecreate.org) — check their calendar for the most interesting things happening in the region.</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ THIRD SPACES -->
+<section id="tab-spaces" class="section">
+  <div class="section-header">
+    <div class="section-title">☕ Third Spaces</div>
+    <div class="section-subtitle">Where community actually lives — bookstores, coffee, gyms, markets, queer spaces.</div>
+  </div>
+
+  <!-- Onyx -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Onyx Coffee Lab — Fayetteville</div>
+      <div class="card-badge badge-gold">🌍 #1 World</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '2418 N Gregg Ave, Fayetteville, AR')">📍 2418 N Gregg Ave, Fayetteville</button>
+      <a class="card-link" href="#">🔗 onyxcoffeelab.com</a>
+    </div>
+    <div class="card-hours">⏰ Mon–Fri 6:30am–6pm · Sat–Sun 7am–6pm</div>
+    <div class="callout callout-info" style="margin-top:12px;">
+      <span class="callout-label">🏆 February 2026</span>
+      Named <strong>#1 Best Coffee Shop in the World</strong> by The World's 100 Best Coffee Shops. Not marketing — genuinely world-class.
+    </div>
+    <div class="card-body" style="margin-top:10px;">Modbar espresso machines, exceptional pour-overs, veteran baristas. Also: Bentonville, Rogers (flagship), Springdale locations.</div>
+  </div>
+
+  <!-- Pink House -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Pink House Alchemy</div>
+      <div class="card-badge badge-warm">Queer-Owned</div>
+    </div>
+    <div class="card-meta">
+      <span class="card-phone">📍 Fayetteville (near College Ave)</span>
+    </div>
+    <div class="card-body" style="margin-top:10px;">
+      Queer-owned café. Handcrafted botanical syrups and shrubs, extraordinary pastries, creative espresso drinks. <strong>Part coffee shop, part alchemy studio, part LGBTQ+ gathering space.</strong>
+    </div>
+    <div class="current-show" style="margin-top:10px;">
+      <div class="current-show-label">🌸 Upcoming</div>
+      <strong>Spring Queer Market</strong> — March 21, 2026
+    </div>
+  </div>
+
+  <!-- Dickson St Bookshop -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Dickson Street Bookshop</div>
+      <div class="card-badge badge-gold">Est. 1978</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '325 W Dickson St, Fayetteville, AR')">📍 325 W Dickson St, Fayetteville</button>
+    </div>
+    <div class="card-body" style="margin-top:10px;">
+      Founded 1978. <strong>100,000+ used and out-of-print books</strong> floor-to-ceiling. One of the finest used bookstores in the South. Trade cash or credit for clean books. An institution.
+    </div>
+  </div>
+
+  <!-- Boulders & Brews -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Boulders &amp; Brews</div>
+      <div class="card-badge badge-warm">Community Hub</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '612 W Dickson St, Fayetteville, AR')">📍 612 W Dickson St, Fayetteville</button>
+      <a class="card-link" href="#">🔗 bouldersandbrews.com</a>
+    </div>
+    <div class="card-hours">⏰ Mon–Thu 9am–9pm · Fri–Sun 10am–8pm</div>
+    <div class="card-body" style="margin-top:10px;">Bouldering gym + Onyx Coffee + Savoy Tea + yoga + saunas + free WiFi. <strong>Day pass $22–26 · Monthly $90.</strong> On Dickson Street. One of the best third spaces in Fayetteville — community hub, study space, climbing, coffee.</div>
+  </div>
+
+  <!-- Grid row -->
+  <div class="card-grid card-grid-2">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">Fayetteville Farmers' Market</div>
+      <div class="card-meta">
+        <button class="card-address" onclick="copyAddress(this, 'Downtown Square, Fayetteville, AR')">📍 Downtown Square · Saturdays</button>
+      </div>
+      <div class="card-body">Community hub. Local produce, art, music, socializing. <strong>The social event of the week</strong> for a certain Fayetteville crowd.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">Two Friends Bookstore + Café</div>
+      <div class="card-meta">
+        <button class="card-address" onclick="copyAddress(this, '801 SE 8th St, Bentonville, AR')">📍 801 SE 8th St, Bentonville</button>
+      </div>
+      <div class="card-body">Independent bookstore with café. Curated selection. Founded by two friends. A rare thing in Bentonville.</div>
+    </div>
+  </div>
+
+  <!-- NWA Pride + Derby -->
+  <div style="margin-top:14px;" class="card-grid card-grid-2">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">NWA Pride 🏳️‍🌈</div>
+      <div class="card-meta">
+        <a class="card-link" href="#">🔗 nwapride.org</a>
+      </div>
+      <div class="card-body"><strong>35,000+ attendees</strong> — largest Pride in Arkansas. Annual full weekend festival each summer. Fayetteville is the most LGBTQ+-friendly city in the state.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">Natural State Roller Derby</div>
+      <div class="card-meta">
+        <a class="card-link" href="#">🔗 naturalstaterollerderby.com</a>
+      </div>
+      <div class="card-body">New skater practice: <strong>Sundays 7–8pm</strong> at Starlight Skatium, 612 N College Ave. Open to all genders. Home bouts Sundays (beer garden 5pm, whistle 6pm).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ FOOD & DRINK -->
+<section id="tab-food" class="section">
+  <div class="section-header">
+    <div class="section-title">🍽️ Food &amp; Drink</div>
+    <div class="section-subtitle">James Beard finalists, basement burger legends, and everything in between.</div>
+  </div>
+
+  <!-- Conifer -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Conifer</div>
+      <div class="jb-badge">⭐ James Beard Finalist 2024–2026</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '321 SE 2nd St, Bentonville, AR')">📍 321 SE 2nd St, Bentonville</button>
+      <a class="card-link" href="#">🔗 coniferbentonville.com</a>
+    </div>
+    <div class="card-hours">⏰ Open 5–9pm daily</div>
+    <div class="callout callout-pro" style="margin-top:12px;">
+      <span class="callout-label">🌿 Chef Matthew Cooper</span>
+      <strong>Three consecutive years</strong> — 2024, 2025, AND 2026 James Beard Award Finalist for Best Chef: South. Entirely gluten-free menu that doesn't compromise. Hyper-seasonal, farm-to-table sourcing from local Ozark farms. One of the best restaurants in the entire South.
+    </div>
+    <div class="callout callout-warn" style="margin-top:8px;">
+      <span class="callout-label">⚠️ Book Ahead</span>
+      This place fills up. Reserve in advance.
+    </div>
+  </div>
+
+  <!-- Hugo's -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Hugo's</div>
+      <div class="card-badge badge-gold">Est. 1977</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '25½ N Block Ave, Fayetteville, AR')">📍 25½ N Block Ave, Fayetteville (basement, on the Square)</button>
+      <a class="card-link" href="#">🔗 hugosfayetteville.com</a>
+    </div>
+    <div class="card-body" style="margin-top:10px;">
+      <strong>THE quintessential Fayetteville experience.</strong> Dimly lit basement, legendary burgers (try the bleu-moon), famous Reuben, homemade fries. Cash-friendly. Expect a wait on weekends.
+    </div>
+  </div>
+
+  <!-- Leverett Lounge -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Leverett Lounge</div>
+      <div class="card-badge badge-warm">Neighborhood Bar</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '737 N Leverett Ave #1, Fayetteville, AR')">📍 737 N Leverett Ave #1</button>
+      <a class="card-link" href="#">🔗 leverettlounge.com</a>
+    </div>
+    <div class="card-body" style="margin-top:10px;">A neighborhood bar that <strong>punches far above its weight.</strong> French-inspired, Southern-style food. Custom cocktails. Deceptively sophisticated.</div>
+  </div>
+
+  <!-- Grid: Rue Orleans + Preacher's Son -->
+  <div class="card-grid card-grid-2">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">Cafe Rue Orleans</div>
+      <div class="card-body" style="margin-top:0;">Cajun-influenced, seafood-centric. Crawfish étouffée, shrimp Pontchartrain, catfish stuffed with crab. <strong>Old-school comfort done right.</strong></div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">The Preacher's Son</div>
+      <div class="card-meta">
+        <span style="color:var(--text-secondary);font-size:0.8rem;">📍 Bentonville</span>
+      </div>
+      <div class="card-body">Beautifully retrofitted historic church. Dramatic high ceilings. <strong>"Casual, understated elegance."</strong> Sophisticated but approachable.</div>
+    </div>
+  </div>
+
+  <!-- The Hive -->
+  <div class="card" style="margin-top:14px;">
+    <div class="card-header">
+      <div class="card-title">The Hive at 21c Museum Hotel</div>
+      <div class="card-badge badge-warm">Industry Night</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '200 NE A St., Bentonville, AR')">📍 200 NE A St., Bentonville</button>
+      <a class="card-link" href="#">🔗 thehivebentonville.com</a>
+    </div>
+    <div class="card-body" style="margin-top:10px;">"<strong>High South</strong>" Ozark cuisine. Contemporary art throughout. <strong>Industry Night Sundays 8pm–midnight</strong> for hospitality workers. Bar open until midnight.</div>
+  </div>
+
+  <!-- Grid: Bar Cleeta, Blu Fish, Pinpoint, Hammontree's -->
+  <div class="sub-heading">More to Know</div>
+  <div class="card-grid card-grid-2">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:6px;">Bar Cleeta</div>
+      <div class="card-body" style="font-size:0.82rem;">Fine dining with an exceptional curated wine list. A Bentonville gem.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:6px;">Blu Fish</div>
+      <div class="card-meta"><button class="card-address" onclick="copyAddress(this, '607 SE Fifth St, Bentonville, AR')">📍 607 SE Fifth St, Bentonville</button></div>
+      <div class="card-body" style="font-size:0.82rem;">Fresh fish house, raw sushi bar, lobster rolls, clam chowder. Unique in the NWA context.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:6px;">Pinpoint Bar</div>
+      <div class="card-meta"><span style="color:var(--text-secondary);font-size:0.8rem;">📍 Near the Square, Fayetteville</span></div>
+      <div class="card-body" style="font-size:0.82rem;">"Blue-collar hideaway" with pinball machines. A refuge from the Dickson St undergrad chaos.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:6px;">Hammontree's Grilled Cheese</div>
+      <div class="card-body" style="font-size:0.82rem;">Local cult favorite for creative grilled cheese sandwiches. Fayetteville institution.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ EXPERIENCES -->
+<section id="tab-experiences" class="section">
+  <div class="section-header">
+    <div class="section-title">⚡ Experiences</div>
+    <div class="section-subtitle">Jump out of planes, move your body, escape rooms, ecstatic dance, and more.</div>
+  </div>
+
+  <div class="sub-heading">🪂 Skydiving</div>
+
+  <div class="card-grid card-grid-2">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">Skydive Fayetteville</div>
+      <div class="card-meta">
+        <button class="card-address" onclick="copyAddress(this, '4500 S School Ave, Fayetteville, AR')">📍 4500 S School Ave</button>
+      </div>
+      <div class="card-meta">
+        <span class="card-phone">📞 (479) 270-8855</span>
+        <a class="card-link" href="#">🔗 fayettefall.com</a>
+      </div>
+      <div class="card-body" style="margin-top:8px;">Tandem jumps at <strong>10,000 ft</strong> over NWA. Open weekends sunrise to sundown; weekdays by appointment. Views of the Ozarks.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">Paradise Valley Skydiving</div>
+      <div class="card-meta">
+        <span style="color:var(--text-secondary);font-size:0.8rem;">📍 Clarksville (~1 hr)</span>
+        <a class="card-link" href="#">🔗 paradisevalleyskydiving.com</a>
+      </div>
+      <div class="card-body" style="margin-top:8px;">Full <strong>A-License training</strong> (become licensed). Tandem: $260. Open Fri–Sun. Hot air balloon jumps. Also does gender reveals and "divorce parties."</div>
+    </div>
+  </div>
+
+  <div class="sub-heading">🧘 Outdoor Yoga</div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:10px;">Yoga &amp; Movement Options</div>
+    <ul class="bullet-list">
+      <li><strong>Acroyoga at Gulley Park</strong> — free 4-week community sessions; Gulley Park Pavilion (1850 E Township St); 5:30–7:30pm</li>
+      <li><strong>Yoga in the Garden</strong> — seasonal at Botanical Garden of the Ozarks</li>
+      <li><strong>Trailside Yoga &amp; Beyond</strong> (513 W Prairie St) — donation-based Friday evenings; ecstatic dance; sound baths</li>
+      <li><strong>Home Body Holistic Studio</strong> (19 E Mountain St Suite 33, on the Square) — Friday evening donation-based community class</li>
+    </ul>
+  </div>
+
+  <div class="sub-heading">💃 Dance &amp; Social</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Fayetteville Latin Dance LLC</div>
+      <div class="card-badge badge-warm">7 Days/Week</div>
+    </div>
+    <div class="card-meta">
+      <a class="card-link" href="#">🔗 fayettevillelatindance.punchpass.com</a>
+    </div>
+    <div class="card-body" style="margin-top:8px;">
+      7 days/week: <strong>Salsa, Bachata, Kizomba, Casino De Rueda, Belly Dance, K-Pop, R&amp;B/Hip Hop, Ladies Styling.</strong> Very active. Social dancing at Taste of West Africa events.
+    </div>
+  </div>
+
+  <div class="card-grid card-grid-2">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:6px;">Contra Dance</div>
+      <div class="card-meta">
+        <a class="card-link" href="#">🔗 nwacontra.org</a>
+      </div>
+      <div class="card-body" style="font-size:0.83rem; margin-top:6px;">Monthly, 3rd Saturday, 7–9pm at 1 South Main, Greenland (6 mi south of Fayetteville Square). <strong>ALL dances taught</strong> — no experience or partner needed. Live music. $10 adults/$5 students. Radically inclusive.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:6px;">NWA Ecstatic Dance</div>
+      <div class="card-body" style="font-size:0.83rem; margin-top:6px;">Sober, conscious movement community. Regular events and retreats in NWA. Authentic expression, no judgment. Find on Facebook: NWA Ecstatic Dance.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:6px;">Dance With Me Social</div>
+      <div class="card-meta"><button class="card-address" onclick="copyAddress(this, '210 E Chestnut St, Rogers, AR')">📍 210 E Chestnut, Rogers</button></div>
+      <div class="card-body" style="font-size:0.83rem; margin-top:6px;">Thursdays 7–9pm, $20. Beginner ballroom/Latin lesson 7–8pm, open social 8–9pm. All levels.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:6px;">NWA Swing Dance Society</div>
+      <div class="card-body" style="font-size:0.83rem; margin-top:6px;">Swing dance events throughout NWA. Find on Facebook for current schedule.</div>
+    </div>
+  </div>
+
+  <div class="sub-heading">🧗 Rock Climbing</div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom:8px;">Climbing — Indoor &amp; Outdoor</div>
+    <ul class="bullet-list">
+      <li><strong>Boulders &amp; Brews</strong> (612 W Dickson St) — see Third Spaces section. Day pass $22–26.</li>
+      <li><strong>Mt. Kessler crags</strong> in Fayetteville — outdoor sport climbing, right in the city limits.</li>
+    </ul>
+  </div>
+
+  <div class="sub-heading">🔐 Escape Rooms &amp; More</div>
+
+  <div class="card-grid card-grid-2">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:6px;">NWA Escape Room ⭐ 4.8</div>
+      <div class="card-meta"><button class="card-address" onclick="copyAddress(this, '3810 N Front St, Fayetteville, AR')">📍 3810 N Front St, Fayetteville</button></div>
+      <div class="card-body" style="font-size:0.82rem; margin-top:6px;">Rooms: King of the Rings (2–6), CLUE Me In! (4–8), Gotham's Darkest Hour (4–10). Mon–Fri 2–10:15pm, Sat 10am–10pm. Also Bentonville location.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:6px;">Artistree Pottery</div>
+      <div class="card-meta"><button class="card-address" onclick="copyAddress(this, '19 E Center St., Fayetteville, AR')">📍 19 E Center St., Fayetteville</button></div>
+      <div class="card-body" style="font-size:0.82rem; margin-top:6px;">Paint-your-own-pottery. Wed–Sat 11am–8pm, Sun 12–5pm. Beer and wine available. Walk-ins welcome; reservations recommended weekends.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ DRONE SPOTS -->
+<section id="tab-drone" class="section">
+  <div class="section-header">
+    <div class="section-title">🚁 Drone Spots</div>
+    <div class="section-subtitle">The Ozarks from above — know your airspace before you fly.</div>
+  </div>
+
+  <div class="callout callout-danger">
+    <span class="callout-label">⚠️ Airspace Rules — Read First</span>
+    Always check <strong>B4UFLY app</strong> before flying anywhere. Use <strong>FAA DroneZone</strong> for LAANC authorization.
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title" style="margin-bottom:12px;">Airspace Quick Reference</div>
+    <div class="airspace-grid">
+      <div class="airspace-item">
+        <div class="airspace-label" style="color:var(--danger);">Drake Field (FYV)</div>
+        <div class="airspace-val">Class D — max 100 ft AGL without LAANC</div>
+      </div>
+      <div class="airspace-item">
+        <div class="airspace-label" style="color:var(--warning);">Lake Fayetteville Park</div>
+        <div class="airspace-val">Needs LAANC via FAA DroneZone</div>
+      </div>
+      <div class="airspace-item">
+        <div class="airspace-label" style="color:var(--success);">Rural/Natural Areas</div>
+        <div class="airspace-val">Class G — 400 ft ceiling, no auth needed</div>
+      </div>
+      <div class="airspace-item">
+        <div class="airspace-label" style="color:var(--danger);">Devil's Den / Petit Jean / Buffalo</div>
+        <div class="airspace-val">Permits required for drone use</div>
+      </div>
+      <div class="airspace-item">
+        <div class="airspace-label" style="color:var(--warning);">Crystal Bridges</div>
+        <div class="airspace-val">Private property — get permission first</div>
+      </div>
+      <div class="airspace-item">
+        <div class="airspace-label" style="color: #58a6ff;">Apps to Use</div>
+        <div class="airspace-val">B4UFLY · FAA DroneZone · AirMap</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-heading">🌿 Natural Spots</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Lake Sequoyah Park</div>
+      <div class="card-badge badge-free">✅ Class G · 400 ft</div>
+    </div>
+    <div class="card-meta">
+      <button class="card-address" onclick="copyAddress(this, '6608 Lake Sequoyah Dr, Fayetteville, AR')">📍 6608 Lake Sequoyah Dr, Fayetteville</button>
+    </div>
+    <div class="card-body" style="margin-top:10px;">Rocky beach, cascading waterfalls, marina views, dramatic spillway. <strong>One of the best local drone spots.</strong> Best in summer.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Lake Wedington</div>
+      <div class="card-badge badge-free">✅ Class G</div>
+    </div>
+    <div class="card-meta">
+      <span style="color:var(--text-secondary);font-size:0.8rem;">📍 Near Fayetteville, Ozark National Forest</span>
+    </div>
+    <div class="card-body" style="margin-top:10px;">Forested lake, wild and less developed. <strong>Exceptional natural beauty even in winter.</strong></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Devil's Den State Park</div>
+      <div class="card-badge badge-warn">⚠️ Permit Required</div>
+    </div>
+    <div class="card-meta">
+      <span style="color:var(--text-secondary);font-size:0.8rem;">📍 ~35 min SW via AR-170</span>
+    </div>
+    <div class="card-body" style="margin-top:10px;">Dramatic sandstone bluffs, Lee Creek, slot canyons, dense forest. <strong>Terrain is exceptional from the air</strong> — contact park office in advance for permit.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Beaver Lake</div>
+      <div class="card-badge badge-free">✅ Rural sections Class G</div>
+    </div>
+    <div class="card-meta">
+      <span style="color:var(--text-secondary);font-size:0.8rem;">📍 Rogers/Eureka Springs area, ~30–45 min</span>
+    </div>
+    <div class="card-body" style="margin-top:10px;">Massive <strong>28,000-acre reservoir</strong> with dramatic limestone bluffs, inlets, remote coves. Outstanding aerial terrain. Check zones before flying.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Buffalo National River</div>
+      <div class="card-badge badge-danger">⚠️ NPS Permit Required</div>
+    </div>
+    <div class="card-meta">
+      <span style="color:var(--text-secondary);font-size:0.8rem;">📍 ~90–120 min from Fayetteville</span>
+    </div>
+    <div class="card-body" style="margin-top:10px;">
+      America's first national river. <strong>Massive limestone bluffs (Big Bluff: 500+ ft)</strong>, crystal-clear water. One of the most visually spectacular drone locations in the entire mid-South.
+    </div>
+    <div class="callout callout-pro" style="margin-top:10px;">
+      <span class="callout-label">✈️ Worth It</span>
+      The effort is absolutely worth it. Apply for NPS Commercial Filming/Photography permit via nps.gov in advance.
+    </div>
+  </div>
+
+  <div class="sub-heading">🏙️ Man-Made Beauty</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Crystal Bridges Museum</div>
+      <div class="card-badge badge-warn">⚠️ Private — Get Permission</div>
+    </div>
+    <div class="card-meta">
+      <span style="color:var(--text-secondary);font-size:0.8rem;">📍 Bentonville</span>
+    </div>
+    <div class="card-body" style="margin-top:10px;">Moshe Safdie's architecture embedded in the ravine is <strong>extraordinary from above.</strong> Scout from Campus Parking first. Contact museum to inquire about permission for drone photography.</div>
+  </div>
+
+  <div class="card-grid card-grid-2">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">Bentonville Trail / Slaughter Pen MTB</div>
+      <div class="card-badge badge-free" style="margin-bottom:8px; display:inline-flex;">FPV Friendly</div>
+      <div class="card-body">Jumps, wooden features, elevated bridges, public art visible from above. <strong>@bentondrones</strong> on Instagram is the active local FPV community.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-title" style="margin-bottom:8px;">Downtown Bentonville Square</div>
+      <div class="card-body">Historic square, 21c Hotel, Momentary, trail corridors. <strong>Stunning in early morning</strong> or during festivals. Low-altitude scouting recommended first.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ UBER NIGHT MODE -->
+<section id="tab-uber" class="section uber-section">
+  <div class="section-header">
+    <div class="section-title">🚗 Uber Night Mode</div>
+    <div class="section-subtitle">The driver's field guide to NWA nightlife geography and surge timing.</div>
+  </div>
+
+  <div class="callout callout-info">
+    <span class="callout-label">📋 The Mental Map</span>
+    Fayetteville is a college town (U of A, 33,000+ students). Nightlife is heavily student-driven Fri–Sat, but locals create a second, more sophisticated layer. <strong>All Arkansas bars close at 2am simultaneously</strong> — plan for the rush.
+  </div>
+
+  <!-- Zone Map -->
+  <div class="zone-map" style="margin-top:20px;">
+    <div class="zone-map-title">🗺️ PRIME PICKUP ZONES — FAYETTEVILLE &amp; ROGERS</div>
+
+    <div class="zone-item">
+      <div class="zone-dot zone-dot-red"></div>
+      <div class="zone-info">
+        <div class="zone-name">🔴 Dickson Street Entertainment District</div>
+        <div class="zone-desc">W Dickson St between College Ave and the railroad tracks. Densely packed bars: George's Majestic (519), Tin Roof, Sooie (422), multiple college bars. Walton Arts Center is the western anchor; railroad tracks mark the east end.</div>
+        <div class="zone-peak">⚡ PEAK: 1:30–2:30am (everyone leaves simultaneously after last call) · Expect surge · Lines form fast · Many short-distance rides</div>
+      </div>
+    </div>
+
+    <div class="zone-item">
+      <div class="zone-dot zone-dot-orange"></div>
+      <div class="zone-info">
+        <div class="zone-name">🟠 The Historic Square</div>
+        <div class="zone-desc">Center St / Mountain St, ~2 blocks south of Dickson. Hugo's, Pinpoint, restaurants, Pond Gallery. Artsy/local crowd vs. Dickson undergrad crowd.</div>
+        <div class="zone-peak">⏰ Good pickups: dinner rush 7–10pm and after Walton Arts Center shows</div>
+      </div>
+    </div>
+
+    <div class="zone-item">
+      <div class="zone-dot zone-dot-yellow"></div>
+      <div class="zone-info">
+        <div class="zone-name">🟡 Ozark Music Hall Corridor</div>
+        <div class="zone-desc">3615 Steele Blvd, Fayetteville. Mid-level national touring acts.</div>
+        <div class="zone-peak">⚡ Concert let-outs = surge moments — position near venue 30 min before show ends</div>
+      </div>
+    </div>
+
+    <div class="zone-item">
+      <div class="zone-dot zone-dot-green"></div>
+      <div class="zone-info">
+        <div class="zone-name">🟢 Walmart AMP (Rogers) — Big Surge, Drive North</div>
+        <div class="zone-desc">5079 W Northgate Rd, Rogers (~20 min north via I-49). ~10,000 capacity outdoor amphitheater.</div>
+        <div class="zone-peak">⚡ Concert let-outs trigger Rogers surge — worth the drive on show nights. Check walmartamp.com ahead of time.</div>
+      </div>
+    </div>
+
+    <div class="zone-item">
+      <div class="zone-dot zone-dot-white"></div>
+      <div class="zone-info">
+        <div class="zone-name">⚪ U of A Campus + Greek Row</div>
+        <div class="zone-desc">Adjacent to Dickson St. Greek houses generate strong Friday night demand.</div>
+        <div class="zone-peak">⚡ GAME DAYS (Razorback Stadium, 76,000 seats): EXTRAORDINARY demand before/after games</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Late Night Food -->
+  <div class="card">
+    <div class="card-title" style="margin-bottom:10px;">🌙 Late-Night Food Runs (2am–4am)</div>
+    <div class="card-body">After bar close, demand spikes toward 24-hr food. Position accordingly:</div>
+    <ul class="bullet-list" style="margin-top:10px;">
+      <li><strong>Whataburger</strong> — multiple locations, 24 hrs</li>
+      <li><strong>Taco Bell</strong> — various locations</li>
+      <li>Position near Dickson/College 1:30–2:30am, then shift toward food corridors</li>
+    </ul>
+  </div>
+
+  <!-- Key Roads -->
+  <div class="sub-heading">🛣️ Key Roads to Know</div>
+  <div class="road-grid">
+    <div class="road-item">
+      <div class="road-name">Dickson St (E–W)</div>
+      <div class="road-desc">The main artery of nightlife</div>
+    </div>
+    <div class="road-item">
+      <div class="road-name">College Ave (N–S)</div>
+      <div class="road-desc">Main commercial spine</div>
+    </div>
+    <div class="road-item">
+      <div class="road-name">MLK Blvd / 6th St</div>
+      <div class="road-desc">Parallel to Dickson, connects to campus</div>
+    </div>
+    <div class="road-item">
+      <div class="road-name">Garland Ave</div>
+      <div class="road-desc">Campus perimeter road</div>
+    </div>
+    <div class="road-item">
+      <div class="road-name">I-49</div>
+      <div class="road-desc">To Rogers/Bentonville (AMP nights)</div>
+    </div>
+    <div class="road-item">
+      <div class="road-name">Dickson × College</div>
+      <div class="road-desc">The intersection. High pedestrian chaos — stay alert</div>
+    </div>
+  </div>
+
+  <!-- Pro Tips -->
+  <div class="sub-heading">🏆 Pro Driver Tips</div>
+  <div class="card">
+    <ol class="pro-tips-list">
+      <li>Park near <strong>Dickson/College Ave 12:30–2am</strong> on Fri/Sat — best position for surge capture</li>
+      <li><strong>Game days = exceptional earnings</strong>; position near stadium 3 hrs before kickoff and after final whistle (76,000 seats emptying = massive demand)</li>
+      <li><strong>Walton Arts Center</strong> shows let out 9:30–10pm — good pickup window before Dickson chaos starts</li>
+      <li><strong>Ozark Music Hall</strong> on concert nights — position 30 min before end of show on Steele Blvd</li>
+      <li><strong>Walmart AMP (Rogers)</strong>: consider driving north on show nights for the big concert surge (~10,000 capacity)</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ DAY TRIPS -->
+<section id="tab-daytrips" class="section">
+  <div class="section-header">
+    <div class="section-title">🗺️ Day Trips</div>
+    <div class="section-subtitle">From 30 minutes to 2 hours — the Ozarks reward exploration.</div>
+  </div>
+
+  <!-- Bentonville -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Bentonville</div>
+      <div class="distance-badge">🚗 30 min · I-49 North</div>
+    </div>
+    <div class="card-body" style="margin-top:10px;">
+      Not really a "day trip" — it's the same metro. <strong>Crystal Bridges + The Momentary + world-class MTB trails + incredible food</strong> = easily a full day. See Art, Music, and Food sections for full detail.
+    </div>
+  </div>
+
+  <!-- Eureka Springs -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Eureka Springs</div>
+      <div class="distance-badge">🚗 ~1 hr · US-62 East</div>
+    </div>
+    <div class="card-body" style="margin-top:10px;">
+      <strong>The most distinctive day trip in the region.</strong> Victorian mountain town of ~2,000 with an outsized personality: queer-friendly, artist-heavy, architecturally strange — streets on multiple levels, no two buildings at the same elevation. 60+ natural springs, cobblestone streets, genuinely weird energy.
+    </div>
+    <ul class="bullet-list" style="margin-top:12px;">
+      <li><strong>Thorncrown Chapel</strong> — E. Fay Jones (1980), glass-and-wood chapel in forest. Called "the most spiritual building in America" by the AIA. <em>Do not skip this.</em></li>
+      <li><strong>Crescent Hotel</strong> — Victorian grand hotel on a ridge; allegedly haunted; sunset views; historic tours</li>
+      <li><strong>Beaver Lake</strong> — limestone bluffs, clear water, boat rentals</li>
+      <li>Strong LGBTQ+ history and ongoing presence</li>
+      <li><strong>Intrinsic Smokehouse &amp; Brewery</strong> — local craft BBQ and beer</li>
+    </ul>
+    <div class="callout callout-pro" style="margin-top:12px;">
+      <span class="callout-label">🏛️ Don't Miss</span>
+      Thorncrown Chapel is one of the most architecturally significant buildings in the United States. It's 20 minutes outside of town on Hwy 62 West.
+    </div>
+  </div>
+
+  <!-- Devil's Den -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Devil's Den State Park</div>
+      <div class="distance-badge">🚗 ~35 min · AR-170 SW</div>
+    </div>
+    <div class="card-body" style="margin-top:10px;">
+      Practically in Fayetteville's backyard. Dramatic Lee Creek Valley. <strong>CCC-built sandstone architecture from the 1930s</strong> — one of the most intact CCC sites in the US. Slot canyons, Lake Devil, hiking/MTB into Ozark National Forest. <strong>Monument Trail = world-class MTB.</strong>
+    </div>
+    <div class="callout callout-warn" style="margin-top:10px;">
+      <span class="callout-label">⚠️ March 2026 Update</span>
+      Devil's Den main trail currently closed. Check <strong>arkansasstateparks.com</strong> before visiting.
+    </div>
+  </div>
+
+  <!-- Buffalo National River -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Buffalo National River</div>
+      <div class="distance-badge">🚗 90–120 min · US-412/AR-74</div>
+    </div>
+    <div class="card-body" style="margin-top:10px;">
+      <strong>America's first designated national river.</strong> 153 miles of undammed, crystal-clear river. Massive limestone bluffs, Hemmed-in-Hollow waterfall (largest between the Rockies and Appalachians).
+    </div>
+    <ul class="bullet-list" style="margin-top:10px;">
+      <li><strong>Upper District (Ponca → Kyle's Landing, 10.7 mi)</strong> — most dramatic float; 4–6 hr trip; best March–June</li>
+      <li>Elk in <strong>Boxley Valley</strong> — often visible from the road at dawn/dusk</li>
+      <li>Outfitter: <strong>Buffalo River Outfitters</strong> | (870) 439-2200 | buffaloriveroutfitters.com</li>
+    </ul>
+  </div>
+
+  <!-- Petit Jean -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Petit Jean State Park</div>
+      <div class="distance-badge">🚗 1.5–2 hrs · AR-22/AR-154 SE</div>
+    </div>
+    <div class="card-body" style="margin-top:10px;">
+      <strong>Arkansas's first state park (1923).</strong> Cedar Falls — 95-ft waterfall, most photographed in Arkansas. Historic CCC Mather Lodge with canyon views. Seven Hollows Trail (natural bridge, carpet rocks). Lake Bailey kayaking. Extraordinary CCC stone architecture.
+    </div>
+    <div class="callout callout-warn" style="margin-top:10px;">
+      <span class="callout-label">⚠️ 2026 Note</span>
+      Mather Lodge rooms currently closed for renovation. Lodge/restaurant remain open.
+    </div>
+  </div>
+
+  <!-- Fort Smith + Pig Trail -->
+  <div class="card-grid card-grid-2">
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-header" style="margin-bottom:8px;">
+        <div class="card-title">Fort Smith</div>
+        <div class="distance-badge">🚗 ~2 hrs · I-49 SE</div>
+      </div>
+      <div class="card-body">Historic river city on AR/OK border. <strong>Fort Smith National Historic Site</strong> (Judge Parker's "Hanging Judge" courthouse). Growing Emma Ave arts district. Arkansas River trail system. Unexpected art project murals.</div>
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-header" style="margin-bottom:8px;">
+        <div class="card-title">The Pig Trail (AR-23)</div>
+        <div class="distance-badge">🚗 Scenic Drive</div>
+      </div>
+      <div class="card-body"><strong>The most scenic drive in Arkansas</strong> — dramatic switchbacks through the Ozarks connecting NWA to the Arkansas River Valley. Passes through Ozark National Forest. Worth driving for the drive itself.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ FOOTER -->
+<footer>
+  Built for the explorer in you &nbsp;•&nbsp; <span>NWA 2026</span> &nbsp;•&nbsp; ⛰️ Northwest Arkansas Field Guide
+</footer>
+
+<script>
+  // ── Tab Switching ──────────────────────────────────────
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.section');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+
+      tabBtns.forEach(b => b.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+
+      btn.classList.add('active');
+      const section = document.getElementById('tab-' + target);
+      if (section) section.classList.add('active');
+
+      // Scroll tab into view on mobile
+      btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+      // Scroll to top of page
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // ── Copy Address ──────────────────────────────────────
+  let toastTimeout;
+  const toast = document.getElementById('toast');
+
+  function copyAddress(btn, address) {
+    navigator.clipboard.writeText(address).then(() => {
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '✅ Copied!';
+      btn.classList.add('copied');
+
+      clearTimeout(toastTimeout);
+      toast.classList.add('show');
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+        btn.innerHTML = originalHTML;
+        btn.classList.remove('copied');
+      }, 2000);
+    }).catch(() => {
+      // Fallback for older browsers
+      const el = document.createElement('textarea');
+      el.value = address;
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '✅ Copied!';
+      btn.classList.add('copied');
+
+      clearTimeout(toastTimeout);
+      toast.classList.add('show');
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+        btn.innerHTML = originalHTML;
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  // ── Active tab scroll-into-view on load ──────────────
+  document.addEventListener('DOMContentLoaded', () => {
+    const activeTab = document.querySelector('.tab-btn.active');
+    if (activeTab) {
+      activeTab.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
+  });
+</script>
+</body>
+</html>
